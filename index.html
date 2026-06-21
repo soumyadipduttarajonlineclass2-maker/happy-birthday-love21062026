@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ============================================================
+       SEO + SOCIAL META TAGS
+       Replace the title/description/og: tags below with your own
+       wording if you'd like, then update the URL if you host this
+       under a custom domain instead of github.io.
+  ============================================================ -->
+  <title>Happy Birthday, My Love</title>
+  <meta name="description" content="A private, romantic birthday website made with love — our story, our memories, and everything I never say enough.">
+  <meta name="robots" content="noindex, nofollow"> <!-- keep this private from search engines -->
+  <meta property="og:title" content="Happy Birthday, My Love">
+  <meta property="og:description" content="Something special, made just for you.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/memory-01.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#C9A66B">
+
+  <!-- Favicon: replace assets/images/favicon.svg with your own heart/icon if you like -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ============================================================
+       LOADING SCREEN
+  ============================================================ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-heart">
+      <svg viewBox="0 0 64 64" fill="#C9A66B"><path d="M32 56C32 56 6 39 6 21 6 10 14 4 22 4c5 0 8.5 2.5 10 6 1.5-3.5 5-6 10-6 8 0 16 6 16 17 0 18-26 35-26 35Z"/></svg>
+    </div>
+    <p class="loader-text">just a moment, love is loading…</p>
+  </div>
+
+  <!-- Scroll progress indicator (heartbeat thread / top bar) -->
+  <div class="heartbeat-thread" id="heartbeatThread" aria-hidden="true"></div>
+  <div class="top-progress" id="topProgress" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       BACKGROUND MUSIC
+       Put your file at assets/music/background-music.mp3
+       The button below is the only thing that starts playback —
+       browsers block autoplaying audio with sound, so this also
+       respects your partner's choice on whether to play it at all.
+  ============================================================ -->
+  <audio id="bg-music" loop preload="none">
+    <source src="assets/music/background-music.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-toggle" id="musicToggle" aria-pressed="false" aria-label="Play background music">
+    <span class="ring"></span>
+    <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+  </button>
+
+  <main id="main">
+
+  <!-- ============================================================
+       1. LANDING / HERO SECTION
+  ============================================================ -->
+  <section class="hero" id="hero" aria-label="Welcome">
+    <canvas id="heart-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <svg class="hero-eyebrow-icon" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+        <path d="M32 56C32 56 6 39 6 21 6 10 14 4 22 4c5 0 8.5 2.5 10 6 1.5-3.5 5-6 10-6 8 0 16 6 16 17 0 18-26 35-26 35Z"/>
+      </svg>
+      <h1 class="hero-title">Happy Birthday, <span class="accent">My Love</span> <span aria-hidden="true">❤️</span></h1>
+      <p class="hero-subtitle">I made something special just for you.</p>
+      <div class="hero-cta">
+        <button class="btn" id="beginJourneyBtn">Begin the Journey</button>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span>scroll</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. OUR STORY — VERTICAL TIMELINE
+       HOW TO EDIT: duplicate a .timeline-item block to add more
+       entries. For each one, replace:
+         - the <img src> with your own photo in assets/images/
+         - the date, title and description text
+  ============================================================ -->
+  <section class="timeline-section" id="story" aria-label="Our story">
+    <div class="container">
+      <div class="section-intro reveal">
+        <span class="eyebrow">Chapter One</span>
+        <h2 class="section-heading">Our Story</h2>
+        <p class="section-sub" style="margin-inline:auto;">Every great love has a timeline. Here's ours.</p>
+      </div>
+
+      <div class="timeline">
+
+        <!-- Timeline item 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <article class="timeline-card reveal reveal-left">
+            <!-- PLACEHOLDER: replace with assets/images/your-photo.jpg -->
+            <img class="timeline-photo" src="assets/images/timeline-01.jpg" alt="The Day I Saw You First " loading="lazy">
+            <div class="timeline-body">
+              <p class="timeline-date">August 4, 2025</p>
+              <h3 class="timeline-title">The Day I Saw You First</h3>
+              <p class="timeline-desc">I remember exactly what you were wearing, How beautiful you were looking</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Timeline item 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <article class="timeline-card reveal reveal-right">
+            <img class="timeline-photo" src="assets/images/timeline-02.jpg" alt="Our First Video Call" loading="lazy">
+            <div class="timeline-body">
+              <p class="timeline-date">September 3, 2025</p>
+              <h3 class="timeline-title">Our First Video Call</h3>
+              <p class="timeline-desc">That call wasn't just a conversation, It was the moment you started feeling real to me.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Timeline item 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <article class="timeline-card reveal reveal-left">
+            <img class="timeline-photo" src="assets/images/timeline-03.jpg" alt="Our First Date " loading="lazy">
+            <div class="timeline-body">
+              <p class="timeline-date">December 5, 2025</p>
+              <h3 class="timeline-title">Our First Date</h3>
+              <p class="timeline-desc">I was nervous before meeting you, but the moment I saw you, everything felt easy</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Timeline item 4 -->
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <article class="timeline-card reveal reveal-right">
+            <img class="timeline-photo" src="assets/images/timeline-04.jpg" alt="Our First Lunch" loading="lazy">
+            <div class="timeline-body">
+              <p class="timeline-date">December 5, 2025</p>
+              <h3 class="timeline-title">Our First Lunch</h3>
+              <p class="timeline-desc">That first biryani wasn't special because of the food, it was special because it was our first meal together.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Timeline item 5 -->
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <article class="timeline-card reveal reveal-left">
+            <img class="timeline-photo" src="assets/images/timeline-05.jpg" alt="Our Most Spontaneous Date" loading="lazy">
+            <div class="timeline-body">
+              <p class="timeline-date">May 12, 2025</p>
+              <h3 class="timeline-title">Our Most Spontaneous Date</h3>
+              <p class="timeline-desc">It started as an ordinary day and ended as one of my favorite memories with you.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Timeline item 6 -->
+        <div class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <article class="timeline-card reveal reveal-right">
+            <img class="timeline-photo" src="assets/images/timeline-06.jpg" alt="Today" loading="lazy">
+            <div class="timeline-body">
+              <p class="timeline-date">Today</p>
+              <h3 class="timeline-title">Still Falling</h3>
+              <p class="timeline-desc">I thought falling for you was something that happened once, but somehow I keep falling for you every single day</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. PHOTO MEMORIES — MASONRY GALLERY + LIGHTBOX
+       HOW TO EDIT: replace each assets/images/memory-XX.svg with
+       your own photo (keep the same filename or update the src).
+       Update the alt text to describe each photo for screen readers.
+       Add or remove <div class="masonry-item"> blocks as needed —
+       there are 30 placeholders below, ready to swap in.
+  ============================================================ -->
+  <section class="gallery-section" id="gallery" aria-label="Photo memories">
+    <div class="container">
+      <div class="section-intro reveal">
+        <span class="eyebrow">Chapter Two</span>
+        <h2 class="section-heading">Photo Memories</h2>
+        <p class="section-sub" style="margin-inline:auto;">Tap any photo to see it full-screen.</p>
+      </div>
+
+      <div class="masonry" id="masonryGallery">
+        <!-- 30 placeholder images — replace src paths with your own photos -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox markup (shared, populated by JS) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">&times;</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&#8249;</button>
+    <img id="lightboxImg" src="" alt="">
+    <button class="lightbox-next" id="lightboxNext" aria-label="Next photo">&#8250;</button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+
+  <!-- ============================================================
+       4. VIDEO MEMORIES
+       HOW TO EDIT: add your video files to assets/videos/
+       (e.g. video-1.mp4) and a poster/thumbnail image to
+       assets/images/. Then update the <source> and <img> paths
+       and the caption text for each .video-card below.
+  ============================================================ -->
+  <section class="videos-section" id="videos" aria-label="Video memories">
+    <div class="container">
+      <div class="section-intro reveal">
+        <span class="eyebrow">Chapter Three</span>
+        <h2 class="section-heading">Video Memories</h2>
+        <p class="section-sub" style="margin-inline:auto;">Moments that move — tap to play.</p>
+      </div>
+
+      <div class="video-grid reveal-zoom reveal">
+        <!-- Video card 1 -->
+        <div class="video-card" data-video="assets/videos/video-1.mp4" tabindex="0" role="button" aria-label="Play video: Our trip to the coast">
+          <img src="assets/images/video-poster-1.jpg" alt="" loading="lazy">
+          <div class="video-play"><span class="circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <p class="video-caption">I Love YOU So So Much.....</p>
+        </div>
+        <!-- Video card 2 -->
+        <div class="video-card" data-video="assets/videos/video-2.mp4" tabindex="0" role="button" aria-label="Play video: Your birthday last year">
+          <img src="assets/images/video-poster-2.jpg" alt="" loading="lazy">
+          <div class="video-play"><span class="circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <p class="video-caption">Us being Us</p>
+        </div>
+        <!-- Video card 3 -->
+        <div class="video-card" data-video="assets/videos/video-3.mp4" tabindex="0" role="button" aria-label="Play video: Silly moments at home">
+          <img src="assets/images/video-poster-3.jpg" alt="" loading="lazy">
+          <div class="video-play"><span class="circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <p class="video-caption">Romanticising You </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video modal (shared, populated by JS) -->
+  <div class="modal-overlay" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player">
+    <button class="modal-close" id="videoModalClose" aria-label="Close video">&times;</button>
+    <video id="videoModalPlayer" controls playsinline></video>
+  </div>
+
+  <!-- ============================================================
+       5. REASONS I LOVE YOU — FLIP CARDS
+       HOW TO EDIT: change the text inside each .flip-back div.
+       Add/remove .flip-card blocks to change the count (currently 20).
+  ============================================================ -->
+  <section class="reasons-section" id="reasons" aria-label="Reasons I love you">
+    <div class="container">
+      <div class="section-intro reveal">
+        <span class="eyebrow">Chapter Four</span>
+        <h2 class="section-heading">20 Reasons I Love You</h2>
+        <p class="section-sub" style="margin-inline:auto;">Tap a card to reveal each one.</p>
+      </div>
+      <div class="reasons-grid" id="reasonsGrid"><!-- generated by script.js from the REASONS array --></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. SPOTIFY PLAYLIST
+       HOW TO EDIT: replace the src URL below with your playlist's
+       embed link. In Spotify: Share → Embed playlist → copy the
+       src URL from the generated <iframe>.
+       Example format:
+       https://open.spotify.com/embed/playlist/PLAYLIST_ID?utm_source=generator
+  ============================================================ -->
+  <section class="playlist-section" id="playlist" aria-label="Our playlist">
+    <div class="note-float" style="left:8%; top:70%; font-size:1.6rem;" aria-hidden="true">&#9834;</div>
+    <div class="note-float" style="left:80%; top:60%; font-size:2.2rem; animation-delay:2s;" aria-hidden="true">&#9835;</div>
+    <div class="note-float" style="left:50%; top:80%; font-size:1.3rem; animation-delay:4s;" aria-hidden="true">&#9834;</div>
+    <div class="note-float" style="left:25%; top:65%; font-size:1.8rem; animation-delay:6s;" aria-hidden="true">&#9835;</div>
+
+    <div class="container reveal">
+      <span class="eyebrow">Chapter Five</span>
+      <h2 class="section-heading">The Soundtrack of Us</h2>
+      <p class="section-sub" style="margin-inline:auto;">Every song on here reminds me of you.</p>
+
+      <div class="playlist-embed">
+        <!-- PLACEHOLDER: swap this src for your own playlist embed URL -->
+       <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/6HOIWuMKmZkmqn985iVOaj?utm_source=generator&si=798b458109054025" width="80%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7. HIDDEN LOVE NOTE (envelope)
+       HOW TO EDIT: this note supports multiple pages. Replace
+       assets/images/love-note-1.svg, love-note-2.svg, love-note-3.svg
+       with photos/scans of your own handwritten pages (add more
+       pages by adding more files and listing them in the
+       NOTE_PAGES array in script.js — search "SECTION: HIDDEN LOVE NOTE").
+  ============================================================ -->
+  <section class="lovenote-section" id="lovenote" aria-label="A hidden note">
+    <div class="container reveal">
+      <span class="eyebrow">Chapter Six</span>
+      <h2 class="section-heading">A Note, Just for You</h2>
+      <p class="section-sub" style="margin-inline:auto;">There's something I wrote by hand. It's locked inside.</p>
+
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope">
+          <!-- This peek of paper is a button, not the note itself —
+               tapping it (or "Read the Letter" below) opens all pages -->
+          <button class="envelope-letter" id="envelopeLetterPeek" aria-label="Open the full handwritten letter" tabindex="-1">
+            <span class="peek-label">tap to read</span>
+          </button>
+          <div class="envelope-body"></div>
+          <div class="envelope-flap"></div>
+          <svg class="envelope-heart" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+            <path d="M32 56C32 56 6 39 6 21 6 10 14 4 22 4c5 0 8.5 2.5 10 6 1.5-3.5 5-6 10-6 8 0 16 6 16 17 0 18-26 35-26 35Z"/>
+          </svg>
+        </div>
+        <button class="btn btn-gold" id="openHeartBtn">Open My Heart</button>
+        <button class="btn btn-outline read-letter-btn" id="readLetterBtn">Read the Letter (3 pages) &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Letter modal: shows the handwritten pages, one at a time -->
+  <div class="note-modal" id="noteModal" role="dialog" aria-modal="true" aria-label="Handwritten letter">
+    <button class="note-modal-close" id="noteModalClose" aria-label="Close letter">&times;</button>
+    <button class="note-modal-prev" id="noteModalPrev" aria-label="Previous page">&#8249;</button>
+    <div class="note-page-wrap">
+      <img id="noteModalImg" src="" alt="">
+    </div>
+    <button class="note-modal-next" id="noteModalNext" aria-label="Next page">&#8250;</button>
+    <div class="note-modal-counter" id="noteModalCounter"></div>
+  </div>
+
+  <!-- ============================================================
+       8. BIRTHDAY LETTER (typewriter)
+       HOW TO EDIT: replace the text inside #typewriterText (the
+       plain-text version inside the JS LETTER_TEXT variable in
+       script.js — search for "LETTER_TEXT").
+  ============================================================ -->
+  <section class="letter-section" id="letter" aria-label="A letter for you">
+    <div class="container">
+      <div class="section-intro reveal">
+        <span class="eyebrow">Chapter Seven</span>
+        <h2 class="section-heading">My Letter to You</h2>
+      </div>
+      <div class="paper reveal">
+        <p class="paper-greeting">My love,</p>
+        <p class="typewriter" id="typewriterText" aria-live="polite"></p>
+        <p class="paper-sign">Forever yours</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       9. COUNTDOWN
+       HOW TO EDIT: change the COUNTDOWN_TARGET date in script.js
+       (search for "COUNTDOWN_TARGET") to the date you'll next be
+       together, in the format: new Date('2026-08-15T18:00:00')
+  ============================================================ -->
+  <section class="countdown-section" id="countdown" aria-label="Countdown until we meet again">
+    <div class="container reveal">
+      <span class="eyebrow">Chapter Eight</span>
+      <h2 class="section-heading">Until We Meet Again</h2>
+      <div class="countdown-grid" id="countdownGrid" aria-live="polite">
+        <div class="countdown-unit"><div class="countdown-num" id="cdDays">00</div><div class="countdown-label">Days</div></div>
+        <div class="countdown-unit"><div class="countdown-num" id="cdHours">00</div><div class="countdown-label">Hours</div></div>
+        <div class="countdown-unit"><div class="countdown-num" id="cdMins">00</div><div class="countdown-label">Minutes</div></div>
+        <div class="countdown-unit"><div class="countdown-num" id="cdSecs">00</div><div class="countdown-label">Seconds</div></div>
+      </div>
+      <p class="countdown-done" id="countdownDone">The countdown is over — I'm finally with you. ❤️</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       10. MEMORY JAR
+       HOW TO EDIT: edit the JAR_MESSAGES array in script.js
+       (search for "JAR_MESSAGES") to change the random messages.
+  ============================================================ -->
+  <section class="jar-section" id="jar" aria-label="Memory jar">
+    <div class="container reveal">
+      <span class="eyebrow">Chapter Nine</span>
+      <h2 class="section-heading">The Memory Jar</h2>
+      <p class="section-sub" style="margin-inline:auto;">Give it a tap. Take out a memory.</p>
+
+      <div class="jar-wrap">
+        <button class="jar-btn" id="jarBtn" aria-label="Tap the jar for a random love note">
+          <svg viewBox="0 0 200 260" aria-hidden="true">
+            <path d="M60 40h80v20a10 10 0 0 1-10 10H70a10 10 0 0 1-10-10V40Z" fill="#C9A66B"/>
+            <path d="M55 70h90a10 10 0 0 1 10 10v150a20 20 0 0 1-20 20H65a20 20 0 0 1-20-20V80a10 10 0 0 1 10-10Z" fill="#F3E6DC" stroke="#C9A66B" stroke-width="3" opacity="0.85"/>
+            <circle cx="80" cy="150" r="6" fill="#E3A6AE"/>
+            <circle cx="110" cy="180" r="6" fill="#C9A66B"/>
+            <circle cx="130" cy="140" r="6" fill="#E3A6AE"/>
+            <circle cx="95" cy="200" r="6" fill="#C9A66B"/>
+            <circle cx="120" cy="210" r="6" fill="#E3A6AE"/>
+          </svg>
+        </button>
+        <p class="jar-hint">tap the jar</p>
+        <p class="jar-message" id="jarMessage"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       11 & 12. FINAL SURPRISE + FINAL HEART BUTTON
+       HOW TO EDIT: the floating background photos and the collage
+       both pull from assets/images/memory-XX.svg — update the
+       src paths to point at your favorite real photos.
+  ============================================================ -->
+  <section class="final-section" id="final" aria-label="A final word">
+    <div class="final-photos" id="finalPhotos" aria-hidden="true"><!-- generated by script.js --></div>
+
+    <div class="final-content" id="finalContent">
+      <p class="final-quote">"Distance was never stronger than what I feel for you."</p>
+
+      <div class="final-cta">
+        <button class="btn btn-outline" id="finalHeartBtn">One Last Thing ❤️</button>
+      </div>
+
+      <div class="final-reveal" id="finalReveal">
+        <h3 class="final-reveal-title">I Love You Today, Tomorrow, and Forever.</h3>
+        <div class="collage" id="finalCollage"><!-- generated by script.js --></div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <footer class="site-footer">
+    <p>Made with <span class="heart-tiny">&hearts;</span> — every word here is true.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
